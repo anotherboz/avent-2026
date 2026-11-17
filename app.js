@@ -1,34 +1,102 @@
-// Calendrier de l'Aven — repose sur Alpine.js
+// Calendrier de l'Avent — repose sur Alpine.js
 //
 // Personnalisez le tableau CONTENUS ci-dessous : une entrée par jour (1 à 24),
 // de type "texte" ou "photo" (src relative ou URL, + alt descriptif).
 // Pour tester avant décembre : ouvrez la page avec ?jour=12 par exemple.
 
 const CONTENUS = {
-  1:  { type: 'texte', texte: 'Bienvenue dans le calendrier de l’équipe ! 🎉' },
-  2:  { type: 'photo', src: 'https://picsum.photos/seed/aven2/600/600', alt: 'Photo surprise du jour 2' },
-  3:  { type: 'texte', texte: 'Fun fact : le premier bug informatique était un vrai papillon de nuit. 🦋' },
-  4:  { type: 'photo', src: 'https://picsum.photos/seed/aven4/600/600', alt: 'Photo surprise du jour 4' },
-  5:  { type: 'texte', texte: 'Pause café offerte par… celui qui lit ceci en premier ! ☕' },
-  6:  { type: 'photo', src: 'https://picsum.photos/seed/aven6/600/600', alt: 'Photo surprise du jour 6' },
-  7:  { type: 'texte', texte: 'Merci pour votre bonne humeur quotidienne. 💙' },
-  8:  { type: 'photo', src: 'https://picsum.photos/seed/aven8/600/600', alt: 'Photo surprise du jour 8' },
-  9:  { type: 'texte', texte: 'Devinette : qu’est-ce qui est petit et marron ? … Un marron. 🌰' },
-  10: { type: 'photo', src: 'https://picsum.photos/seed/aven10/600/600', alt: 'Photo surprise du jour 10' },
-  11: { type: 'texte', texte: 'Déjà 11 décembre ! Pensez à vous étirer. 🧘' },
-  12: { type: 'photo', src: 'https://picsum.photos/seed/aven12/600/600', alt: 'Photo surprise du jour 12' },
-  13: { type: 'texte', texte: 'Mi-parcours ! Vous êtes une super équipe. 🚀' },
-  14: { type: 'photo', src: 'https://picsum.photos/seed/aven14/600/600', alt: 'Photo surprise du jour 14' },
-  15: { type: 'texte', texte: 'Citation du jour : « Ça marche sur ma machine. » — Tout le monde' },
-  16: { type: 'photo', src: 'https://picsum.photos/seed/aven16/600/600', alt: 'Photo surprise du jour 16' },
-  17: { type: 'texte', texte: 'Aujourd’hui, complimentez un·e collègue au hasard. 😊' },
-  18: { type: 'photo', src: 'https://picsum.photos/seed/aven18/600/600', alt: 'Photo surprise du jour 18' },
-  19: { type: 'texte', texte: 'Plus qu’une semaine avant Noël ! 🎅' },
-  20: { type: 'photo', src: 'https://picsum.photos/seed/aven20/600/600', alt: 'Photo surprise du jour 20' },
-  21: { type: 'texte', texte: 'C’est l’hiver ! Jour le plus court, chocolat chaud le plus long. ☃️' },
-  22: { type: 'photo', src: 'https://picsum.photos/seed/aven22/600/600', alt: 'Photo surprise du jour 22' },
-  23: { type: 'texte', texte: 'Demain c’est le réveillon… tenez bon ! ✨' },
-  24: { type: 'photo', src: 'https://picsum.photos/seed/aven24/600/600', alt: 'Photo surprise du jour 24' },
+  1: { type: "texte", texte: "Bienvenue dans le calendrier de l’équipe ! 🎉" },
+  2: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent2/600/600",
+    alt: "Photo surprise du jour 2",
+  },
+  3: {
+    type: "texte",
+    texte:
+      "Fun fact : le premier bug informatique était un vrai papillon de nuit. 🦋",
+  },
+  4: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent4/600/600",
+    alt: "Photo surprise du jour 4",
+  },
+  5: {
+    type: "texte",
+    texte: "Pause café offerte par… celui qui lit ceci en premier ! ☕",
+  },
+  6: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent6/600/600",
+    alt: "Photo surprise du jour 6",
+  },
+  7: { type: "texte", texte: "Merci pour votre bonne humeur quotidienne. 💙" },
+  8: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent8/600/600",
+    alt: "Photo surprise du jour 8",
+  },
+  9: {
+    type: "texte",
+    texte: "Devinette : qu’est-ce qui est petit et marron ? … Un marron. 🌰",
+  },
+  10: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent10/600/600",
+    alt: "Photo surprise du jour 10",
+  },
+  11: { type: "texte", texte: "Déjà 11 décembre ! Pensez à vous étirer. 🧘" },
+  12: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent12/600/600",
+    alt: "Photo surprise du jour 12",
+  },
+  13: { type: "texte", texte: "Mi-parcours ! Vous êtes une super équipe. 🚀" },
+  14: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent14/600/600",
+    alt: "Photo surprise du jour 14",
+  },
+  15: {
+    type: "texte",
+    texte: "Citation du jour : « Ça marche sur ma machine. » — Tout le monde",
+  },
+  16: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent16/600/600",
+    alt: "Photo surprise du jour 16",
+  },
+  17: {
+    type: "texte",
+    texte: "Aujourd’hui, complimentez un·e collègue au hasard. 😊",
+  },
+  18: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent18/600/600",
+    alt: "Photo surprise du jour 18",
+  },
+  19: { type: "texte", texte: "Plus qu’une semaine avant Noël ! 🎅" },
+  20: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent20/600/600",
+    alt: "Photo surprise du jour 20",
+  },
+  21: {
+    type: "texte",
+    texte:
+      "C’est l’hiver ! Jour le plus court, chocolat chaud le plus long. ☃️",
+  },
+  22: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent22/600/600",
+    alt: "Photo surprise du jour 22",
+  },
+  23: { type: "texte", texte: "Demain c’est le réveillon… tenez bon ! ✨" },
+  24: {
+    type: "photo",
+    src: "https://picsum.photos/seed/avent24/600/600",
+    alt: "Photo surprise du jour 24",
+  },
 };
 
 // Mélange déterministe (générateur pseudo-aléatoire à graine fixe) :
@@ -49,24 +117,29 @@ function melangeFixe(tableau, graine = 20251224) {
   return copie;
 }
 
-document.addEventListener('alpine:init', () => {
-  Alpine.data('calendrier', () => ({
+document.addEventListener("alpine:init", () => {
+  Alpine.data("calendrier", () => ({
     contenus: CONTENUS,
     joursMelanges: melangeFixe(Array.from({ length: 24 }, (_, i) => i + 1)),
     jourCourant: 0,
     estDecembre: false,
-    ouverts: JSON.parse(localStorage.getItem('aven-ouverts') ?? '[]'),
+    ouverts: JSON.parse(localStorage.getItem("avent-ouverts") ?? "[]"),
     jourZoom: null,
 
     init() {
       const maintenant = new Date();
-      const jourTest = new URLSearchParams(location.search).get('jour');
+      const jourTest = new URLSearchParams(location.search).get("jour");
       if (jourTest) {
         this.estDecembre = true;
-        this.jourCourant = Math.min(24, Math.max(1, parseInt(jourTest, 10) || 1));
+        this.jourCourant = Math.min(
+          24,
+          Math.max(1, parseInt(jourTest, 10) || 1),
+        );
       } else {
         this.estDecembre = maintenant.getMonth() === 11; // décembre
-        this.jourCourant = this.estDecembre ? Math.min(24, maintenant.getDate()) : 0;
+        this.jourCourant = this.estDecembre
+          ? Math.min(24, maintenant.getDate())
+          : 0;
       }
     },
 
@@ -76,7 +149,10 @@ document.addEventListener('alpine:init', () => {
 
     estOuverte(jour) {
       // Les jours passés sont déjà ouverts ; celle du jour reste à trouver.
-      return (this.estDecembre && jour < this.jourCourant) || this.ouverts.includes(jour);
+      return (
+        (this.estDecembre && jour < this.jourCourant) ||
+        this.ouverts.includes(jour)
+      );
     },
 
     ouvrir(jour) {
@@ -88,7 +164,7 @@ document.addEventListener('alpine:init', () => {
         return;
       }
       this.ouverts.push(jour);
-      localStorage.setItem('aven-ouverts', JSON.stringify(this.ouverts));
+      localStorage.setItem("avent-ouverts", JSON.stringify(this.ouverts));
       if (jour === this.jourCourant) this.lancerConfettis();
     },
 
@@ -104,15 +180,23 @@ document.addEventListener('alpine:init', () => {
 
 // ---- Confettis (canvas plein écran, sans dépendance) ----
 
-const canvas = document.getElementById('confettis');
-const ctx = canvas.getContext('2d');
-const COULEURS = ['#e63946', '#f4a261', '#2a9d8f', '#e9c46a', '#90be6d', '#f72585', '#4cc9f0'];
+const canvas = document.getElementById("confettis");
+const ctx = canvas.getContext("2d");
+const COULEURS = [
+  "#e63946",
+  "#f4a261",
+  "#2a9d8f",
+  "#e9c46a",
+  "#90be6d",
+  "#f72585",
+  "#4cc9f0",
+];
 let particules = [];
 let animationEnCours = false;
 
 function lancerConfettis() {
   // Pas de pluie de confettis pour qui préfère limiter les animations
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   canvas.width = innerWidth;
   canvas.height = innerHeight;
