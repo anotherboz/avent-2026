@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendrier de l'Aven</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3/dist/cdn.min.js"
+      defer
+    ></script>
+  </head>
+  <body>
+    <main x-data="calendrier" x-cloak>
+      <header>
+        <h1>🎄 Calendrier de l'Aven 🎄</h1>
+        <p class="sous-titre" x-show="!estDecembre">
+          Patience… rendez-vous le 1<sup>er</sup> décembre !
+          <small
+            >(astuce : ajoutez <code>?jour=12</code> à l'URL pour tester)</small
+          >
+        </p>
+      </header>
+
+      <section class="grille" aria-label="Cases du calendrier">
+        <template x-for="jour in joursMelanges" :key="jour">
+          <button
+            type="button"
+            class="case"
+            :class="{
+            'ouverte': estOuverte(jour),
+            'verrouillee': !estOuvrable(jour)
+          }"
+            :aria-label="`Case du ${jour} décembre`"
+            @click="ouvrir(jour)"
+          >
+            <!-- Contenu révélé derrière la porte -->
+            <div class="contenu">
+              <template x-if="contenus[jour].type === 'photo'">
+                <img
+                  :src="contenus[jour].src"
+                  :alt="contenus[jour].alt"
+                  loading="lazy"
+                />
+              </template>
+              <template x-if="contenus[jour].type === 'texte'">
+                <p x-text="contenus[jour].texte"></p>
+              </template>
+            </div>
+            <!-- Porte numérotée -->
+            <div class="porte">
+              <span class="numero" x-text="jour"></span>
+            </div>
+          </button>
+        </template>
+      </section>
+
+      <!-- Vue agrandie du contenu -->
+      <dialog x-ref="zoom" class="zoom" @click="fermerSiBackdrop($event)">
+        <template x-if="jourZoom && contenus[jourZoom].type === 'photo'">
+          <img :src="contenus[jourZoom].src" :alt="contenus[jourZoom].alt" />
+        </template>
+        <template x-if="jourZoom && contenus[jourZoom].type === 'texte'">
+          <p x-text="contenus[jourZoom].texte"></p>
+        </template>
+        <form method="dialog">
+          <button class="fermer" aria-label="Fermer">✕</button>
+        </form>
+      </dialog>
+
+      <footer>
+        <button type="button" class="btn-confetti" @click="lancerConfettis()">
+          🎉 Merci ! 🎉
+        </button>
+      </footer>
+    </main>
+
+    <canvas id="confettis" aria-hidden="true"></canvas>
+  </body>
+</html>
