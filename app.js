@@ -5,97 +5,124 @@
 // Pour tester avant décembre : ouvrez la page avec ?jour=12 par exemple.
 
 const CONTENUS = {
-  1: { type: "texte", texte: "Bienvenue dans le calendrier de l’équipe ! 🎉" },
+  1: { 
+    type: "photo",
+    src: "./1.jpg",
+    alt: "1er décembre",
+  },
   2: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent2/600/600",
-    alt: "Photo surprise du jour 2",
+    src: "./2.jpg",
+    alt: "2 décembre",
   },
   3: {
-    type: "texte",
-    texte:
-      "Fun fact : le premier bug informatique était un vrai papillon de nuit. 🦋",
+    type: "photo",
+    src: "./3.jpg",
+    alt: "3 décembre",
   },
   4: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent4/600/600",
-    alt: "Photo surprise du jour 4",
+    src: "./4.jpg",
+    alt: "4 décembre",
   },
   5: {
-    type: "texte",
-    texte: "Pause café offerte par… celui qui lit ceci en premier ! ☕",
+    type: "photo",
+    src: "./5.jpg",
+    alt: "5 décembre",
   },
   6: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent6/600/600",
-    alt: "Photo surprise du jour 6",
+    src: "./6.jpg",
+    alt: "6 décembre",
   },
-  7: { type: "texte", texte: "Merci pour votre bonne humeur quotidienne. 💙" },
+  7: {
+    type: "photo",
+    src: "./7.jpg",
+    alt: "7 décembre",
+  },
   8: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent8/600/600",
-    alt: "Photo surprise du jour 8",
+    src: "./8.jpg",
+    alt: "8 décembre",
   },
   9: {
-    type: "texte",
-    texte: "Devinette : qu’est-ce qui est petit et marron ? … Un marron. 🌰",
+    type: "photo",
+    src: "./9.jpg",
+    alt: "9 décembre",
   },
   10: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent10/600/600",
-    alt: "Photo surprise du jour 10",
+    src: "./10.jpg",
+    alt: "10 décembre",
   },
-  11: { type: "texte", texte: "Déjà 11 décembre ! Pensez à vous étirer. 🧘" },
-  12: {
+  11: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent12/600/600",
-    alt: "Photo surprise du jour 12",
+    src: "./11.jpg",
+    alt: "11 décembre",
   },
-  13: { type: "texte", texte: "Mi-parcours ! Vous êtes une super équipe. 🚀" },
+  12: {
+  type: "photo",
+    src: "./12.jpg",
+    alt: "12 décembre",
+  },
+  13: {
+    type: "photo",
+    src: "./13.jpg",
+    alt: "13 décembre",
+  },
   14: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent14/600/600",
-    alt: "Photo surprise du jour 14",
+    src: "./14.jpg",
+    alt: "14 décembre",
   },
   15: {
-    type: "texte",
-    texte: "Citation du jour : « Ça marche sur ma machine. » — Tout le monde",
+    type: "photo",
+    src: "./15.jpg",
+    alt: "15 décembre",
   },
   16: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent16/600/600",
-    alt: "Photo surprise du jour 16",
+    src: "./16.jpg",
+    alt: "16 décembre",
   },
   17: {
-    type: "texte",
-    texte: "Aujourd’hui, complimentez un·e collègue au hasard. 😊",
+    type: "photo",
+    src: "./17.jpg",
+    alt: "17 décembre",
   },
   18: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent18/600/600",
-    alt: "Photo surprise du jour 18",
+    src: "./18.jpg",
+    alt: "18 décembre",
   },
-  19: { type: "texte", texte: "Plus qu’une semaine avant Noël ! 🎅" },
+  19: {
+    type: "photo",
+    src: "./19.jpg",
+    alt: "19 décembre",
+  },
   20: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent20/600/600",
-    alt: "Photo surprise du jour 20",
+    src: "./20.jpg",
+    alt: "20 décembre",
   },
   21: {
-    type: "texte",
-    texte:
-      "C’est l’hiver ! Jour le plus court, chocolat chaud le plus long. ☃️",
+    type: "photo",
+    src: "./21.jpg",
+    alt: "21 décembre",
   },
   22: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent22/600/600",
-    alt: "Photo surprise du jour 22",
+    src: "./22.jpg",
+    alt: "22 décembre",
   },
-  23: { type: "texte", texte: "Demain c’est le réveillon… tenez bon ! ✨" },
-  24: {
+  23: {
     type: "photo",
-    src: "https://picsum.photos/seed/avent24/600/600",
-    alt: "Photo surprise du jour 24",
+    src: "./23.jpg",
+    alt: "23 décembre",
+  },
+  24: {
+     type: "texte", 
+     texte: "✨ Joyeux Noël ! ✨" 
   },
 };
 
